@@ -1,0 +1,711 @@
+/* Meesho SmartSort — Scoped Floating Control Panel & Card Helpers */
+
+/* Non-destructive card hiding for filters (preserves DOM, listeners, & scroll state) */
+.mss-card-hidden {
+  display: none !important;
+}
+
+.mss-badge-anchor {
+  position: relative !important;
+}
+
+.mss-card-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(159, 32, 137, 0.92);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mss-card-badge.mss-badge-verified {
+  background: rgba(20, 122, 68, 0.92);
+}
+
+/* Root container — strictly isolated from Meesho CSS */
+#meesho-smartsort-root,
+#meesho-smartsort-root *,
+#meesho-smartsort-root *::before,
+#meesho-smartsort-root *::after {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+#meesho-smartsort-root {
+  --mss-purple: #9f2089;
+  --mss-purple-dark: #7c146a;
+  --mss-purple-soft: #fbeaf7;
+  --mss-purple-border: #ebd1e6;
+  --mss-text: #1f1b24;
+  --mss-muted: #665f6d;
+  --mss-border: #e6e1ea;
+  --mss-surface: #ffffff;
+  --mss-surface-alt: #f8f5fa;
+  --mss-success: #168049;
+  --mss-warn: #b25e09;
+  --mss-danger: #c02a2a;
+  --mss-radius: 14px;
+
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483640;
+  color: var(--mss-text);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Collapsed floating pill */
+#meesho-smartsort-root .mss-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #b32c98 0%, #831570 100%);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(159, 32, 137, 0.34), 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#meesho-smartsort-root .mss-fab:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(159, 32, 137, 0.42), 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+#meesho-smartsort-root .mss-fab-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Expanded panel */
+#meesho-smartsort-root .mss-panel {
+  width: 318px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  background: var(--mss-surface);
+  border: 1px solid var(--mss-border);
+  border-radius: var(--mss-radius);
+  box-shadow: 0 16px 42px rgba(24, 10, 28, 0.16), 0 4px 12px rgba(24, 10, 28, 0.08);
+  overflow: hidden;
+}
+
+#meesho-smartsort-root .mss-hidden {
+  display: none !important;
+}
+
+/* Header */
+#meesho-smartsort-root .mss-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #9f2089 0%, #7c146a 100%);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+#meesho-smartsort-root .mss-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+#meesho-smartsort-root .mss-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#meesho-smartsort-root .mss-title-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#meesho-smartsort-root .mss-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+#meesho-smartsort-root .mss-status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  opacity: 0.92;
+  margin-top: 2px;
+}
+
+#meesho-smartsort-root .mss-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+#meesho-smartsort-root .mss-status-dot.is-idle {
+  background: #f5d0fe;
+}
+
+#meesho-smartsort-root .mss-status-dot.is-warn {
+  background: #fcd34d;
+}
+
+#meesho-smartsort-root .mss-status-dot.is-scanning {
+  background: #93c5fd;
+  animation: mss-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes mss-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+#meesho-smartsort-root .mss-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+
+#meesho-smartsort-root .mss-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Body (scrollable when viewport is short) */
+#meesho-smartsort-root .mss-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Stats strip (2×2 full-listing summary) */
+#meesho-smartsort-root .mss-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+#meesho-smartsort-root .mss-stat-card {
+  background: var(--mss-surface-alt);
+  border: 1px solid var(--mss-border);
+  border-radius: 10px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#meesho-smartsort-root .mss-stat-value {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--mss-purple);
+  line-height: 1.2;
+}
+
+#meesho-smartsort-root .mss-stat-value.is-muted {
+  color: var(--muted);
+}
+
+#meesho-smartsort-root .mss-stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--mss-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: left;
+}
+
+#meesho-smartsort-root .mss-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#meesho-smartsort-root .mss-pill-count {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--mss-purple-dark);
+  background: var(--mss-purple-soft);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+#meesho-smartsort-root .mss-mini-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--mss-purple);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+#meesho-smartsort-root .mss-mini-link:hover {
+  color: var(--mss-purple-dark);
+}
+
+/* Loading status strip ("Showing 1–20 out of 10,000 products") */
+#meesho-smartsort-root .mss-loading-status {
+  background: var(--mss-purple-soft);
+  border: 1px solid var(--mss-purple-border);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 11px;
+  color: var(--mss-purple-dark);
+  line-height: 1.35;
+}
+
+/* 3-priority multi-level sorting rows */
+#meesho-smartsort-root .mss-priority-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#meesho-smartsort-root .mss-priority-row {
+  display: grid;
+  grid-template-columns: auto auto 1fr 28px 20px;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 6px;
+  border: 1px solid var(--mss-border);
+  border-radius: 9px;
+  background: #ffffff;
+  transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+#meesho-smartsort-root .mss-priority-row.is-enabled {
+  border-color: var(--mss-purple-border);
+  background: #fdf9fc;
+}
+
+#meesho-smartsort-root .mss-priority-row.is-disabled {
+  opacity: 0.72;
+}
+
+#meesho-smartsort-root .mss-priority-check {
+  accent-color: var(--mss-purple);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  margin: 0;
+}
+
+#meesho-smartsort-root .mss-priority-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mss-muted);
+  background: var(--mss-surface-alt);
+  border-radius: 5px;
+  padding: 2px 4px;
+  min-width: 22px;
+  text-align: center;
+}
+
+#meesho-smartsort-root .mss-priority-row.is-enabled .mss-priority-badge {
+  color: #ffffff;
+  background: var(--mss-purple);
+}
+
+#meesho-smartsort-root .mss-priority-row .mss-select {
+  height: 28px;
+  font-size: 11.5px;
+  padding: 0 6px;
+  min-width: 0;
+}
+
+#meesho-smartsort-root .mss-priority-row .mss-dir-btn {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+#meesho-smartsort-root .mss-move-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#meesho-smartsort-root .mss-move-btn {
+  width: 20px;
+  height: 13px;
+  padding: 0;
+  border: 1px solid var(--mss-border);
+  border-radius: 4px;
+  background: var(--mss-surface-alt);
+  color: var(--mss-muted);
+  font-size: 8px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#meesho-smartsort-root .mss-move-btn:hover:not(:disabled) {
+  background: var(--mss-purple-soft);
+  color: var(--mss-purple-dark);
+  border-color: var(--mss-purple-border);
+}
+
+#meesho-smartsort-root .mss-move-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+#meesho-smartsort-root .mss-sort-summary {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mss-purple-dark);
+  background: var(--mss-surface-alt);
+  border: 1px dashed var(--mss-purple-border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  line-height: 1.3;
+}
+
+#meesho-smartsort-root .mss-panel {
+  width: 342px;
+}
+
+/* Section */
+#meesho-smartsort-root .mss-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+  border-top: 1px solid var(--mss-border);
+}
+
+#meesho-smartsort-root .mss-section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+#meesho-smartsort-root .mss-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mss-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 4px 0 0;
+}
+
+/* Form controls */
+#meesho-smartsort-root .mss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#meesho-smartsort-root .mss-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mss-text);
+}
+
+#meesho-smartsort-root .mss-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#meesho-smartsort-root .mss-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#meesho-smartsort-root .mss-select,
+#meesho-smartsort-root .mss-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--mss-border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--mss-text);
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  margin: 0;
+}
+
+#meesho-smartsort-root .mss-select:focus,
+#meesho-smartsort-root .mss-input:focus {
+  border-color: var(--mss-purple);
+  box-shadow: 0 0 0 2px rgba(159, 32, 137, 0.14);
+}
+
+#meesho-smartsort-root .mss-dir-btn {
+  width: 34px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid var(--mss-border);
+  border-radius: 8px;
+  background: var(--mss-surface-alt);
+  color: var(--mss-purple);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#meesho-smartsort-root .mss-dir-btn:hover:not(:disabled) {
+  background: var(--mss-purple-soft);
+  border-color: var(--mss-purple-border);
+}
+
+#meesho-smartsort-root .mss-dir-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Quick preset chips */
+#meesho-smartsort-root .mss-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#meesho-smartsort-root .mss-chip {
+  border: 1px solid var(--mss-purple-border);
+  background: var(--mss-purple-soft);
+  color: var(--mss-purple-dark);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#meesho-smartsort-root .mss-chip:hover {
+  background: var(--mss-purple);
+  color: #ffffff;
+  border-color: var(--mss-purple);
+}
+
+/* Toggle switch row */
+#meesho-smartsort-root .mss-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mss-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+#meesho-smartsort-root .mss-toggle-row input[type="checkbox"] {
+  accent-color: var(--mss-purple);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Photo review box */
+#meesho-smartsort-root .mss-photo-box {
+  background: var(--mss-surface-alt);
+  border: 1px solid var(--mss-border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#meesho-smartsort-root .mss-photo-note {
+  font-size: 11px;
+  color: var(--mss-muted);
+  line-height: 1.35;
+  margin: 0;
+}
+
+#meesho-smartsort-root .mss-progress {
+  width: 100%;
+  height: 5px;
+  background: #e9e0ee;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#meesho-smartsort-root .mss-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--mss-purple);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* PDP Card info box */
+#meesho-smartsort-root .mss-pdp-box {
+  background: var(--mss-purple-soft);
+  border: 1px solid var(--mss-purple-border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+#meesho-smartsort-root .mss-pdp-box strong {
+  color: var(--mss-purple-dark);
+}
+
+/* Notice banner */
+#meesho-smartsort-root .mss-notice {
+  background: #fff8ed;
+  border: 1px solid #f4d7a6;
+  color: #844606;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+/* Buttons */
+#meesho-smartsort-root .mss-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--mss-border);
+  background: #fcfbfd;
+  flex-shrink: 0;
+}
+
+#meesho-smartsort-root .mss-btn {
+  height: 34px;
+  border-radius: 9px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  margin: 0;
+}
+
+#meesho-smartsort-root .mss-btn-primary {
+  background: var(--mss-purple);
+  color: #ffffff;
+}
+
+#meesho-smartsort-root .mss-btn-primary:hover {
+  background: var(--mss-purple-dark);
+}
+
+#meesho-smartsort-root .mss-btn-secondary {
+  background: #ffffff;
+  color: var(--mss-text);
+  border-color: var(--mss-border);
+}
+
+#meesho-smartsort-root .mss-btn-secondary:hover {
+  background: var(--mss-surface-alt);
+  border-color: #d0c5d8;
+}
+
+#meesho-smartsort-root .mss-btn-small {
+  height: 29px;
+  font-size: 11.5px;
+  padding: 0 10px;
+}
+
+#meesho-smartsort-root .mss-btn-danger {
+  background: #fff2f2;
+  color: var(--mss-danger);
+  border-color: #f3c4c4;
+}
+
+#meesho-smartsort-root .mss-btn-danger:hover {
+  background: #ffe3e3;
+}
+
+#meesho-smartsort-root .mss-footer-opts {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+@media (max-width: 480px) {
+  #meesho-smartsort-root {
+    right: 10px;
+    bottom: 10px;
+  }
+  #meesho-smartsort-root .mss-panel {
+    width: calc(100vw - 20px);
+    max-height: 75vh;
+  }
+}

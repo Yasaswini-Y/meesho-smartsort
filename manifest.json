@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Meesho SmartSort",
+  "version": "1.0.0",
+  "description": "Sort and filter Meesho products directly on the page by reviews, ratings, price, photo reviews, and Best Value.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.meesho.com/*",
+    "https://meesho.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Meesho SmartSort",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.meesho.com/*",
+        "https://meesho.com/*"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "js": [
+        "utils/parser.js",
+        "utils/storage.js",
+        "content/productExtractor.js",
+        "content/sortingEngine.js",
+        "content/observer.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "102"
+}

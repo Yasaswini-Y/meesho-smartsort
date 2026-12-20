@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meesho SmartSort</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="" class="logo" width="28" height="28" />
+        <div>
+          <h1>Meesho SmartSort</h1>
+          <p class="subtitle" id="status-line">Checking active tab…</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat">
+          <span class="stat-num" id="stat-detected">—</span>
+          <span class="stat-lbl">Detected</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-matched">—</span>
+          <span class="stat-lbl">Matching</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-displayed">—</span>
+          <span class="stat-lbl">Displayed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num muted" id="stat-missing">—</span>
+          <span class="stat-lbl">Missing</span>
+        </div>
+      </div>
+
+      <div class="banner hidden" id="banner"></div>
+      <div class="sort-summary" id="sort-summary">Order: Default (Meesho Order)</div>
+
+      <section class="controls" id="controls">
+        <div class="field">
+          <label for="primary-sort">Priority 1 Sort (keeps P2/P3)</label>
+          <select id="primary-sort">
+            <option value="default">Default (Disable P1)</option>
+            <option value="rating-desc">Rating (High → Low)</option>
+            <option value="rating-asc">Rating (Low → High)</option>
+            <option value="reviews-desc">Reviews (High → Low)</option>
+            <option value="reviews-asc">Reviews (Low → High)</option>
+            <option value="price-asc">Price (Low → High)</option>
+            <option value="price-desc">Price (High → Low)</option>
+            <option value="photo-reviews-desc">Photo Reviews (High → Low)</option>
+            <option value="photo-review-pct-desc">Photo Review % (High → Low)</option>
+            <option value="best-value">Best Value Score</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="min-rating">Min Rating</label>
+            <select id="min-rating">
+              <option value="0">Any</option>
+              <option value="3">3.0+ ★</option>
+              <option value="3.5">3.5+ ★</option>
+              <option value="4">4.0+ ★</option>
+              <option value="4.2">4.2+ ★</option>
+              <option value="4.5">4.5+ ★</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="max-price">Max Price (₹)</label>
+            <input id="max-price" type="number" min="0" step="50" placeholder="Any" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="apply-btn">Apply to Page</button>
+          <button type="button" class="btn btn-secondary" id="reset-btn">Reset</button>
+        </div>
+
+        <button type="button" class="btn btn-ghost" id="toggle-panel-btn">Toggle Floating Panel</button>
+      </section>
+
+      <footer class="footer">
+        <button type="button" class="link-btn" id="clear-cache-btn">Clear photo-review cache</button>
+        <span class="version">v1.0.0</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../utils/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
